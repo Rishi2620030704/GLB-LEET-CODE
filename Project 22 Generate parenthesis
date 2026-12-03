@@ -1,0 +1,13 @@
+class Solution {
+public:
+    vector<string> generateParenthesis(int n) {
+        vector<string> res;
+        go(res, "", 0, 0, n);
+        return res;
+    }
+    void go(vector<string>& res, string cur, int o, int c, int n) {
+        if (cur.size() == 2 * n) { res.push_back(cur); return; }
+        if (o < n) go(res, cur + "(", o + 1, c, n);
+        if (c < o) go(res, cur + ")", o, c + 1, n);
+    }
+};
