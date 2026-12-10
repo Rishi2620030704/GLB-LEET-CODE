@@ -1,0 +1,17 @@
+class Solution {
+public:
+    int maxSubarraySumCircular(vector<int>& nums) {
+        int total = 0;
+        int curMax = 0, bestMax = nums[0];
+        int curMin = 0, bestMin = nums[0];
+        for (int x : nums) {
+            total += x;
+            curMax = max(x, curMax + x);
+            bestMax = max(bestMax, curMax);
+            curMin = min(x, curMin + x);
+            bestMin = min(bestMin, curMin);
+        }
+        if (bestMax < 0) return bestMax;
+        return max(bestMax, total - bestMin);
+    }
+};
