@@ -1,0 +1,27 @@
+class Solution {
+public:
+    vector<int> closestPrimes(int left, int right) {
+        vector<bool> isPrime(right + 1, true);
+        isPrime[0] = false;
+        if (right >= 1) isPrime[1] = false;
+        for (long long i = 2; i * i <= right; i++) {
+            if (isPrime[i]) {
+                for (long long j = i * i; j <= right; j += i)
+                    isPrime[j] = false;
+            }
+        }
+
+        int prev = -1, num1 = -1, num2 = -1, minGap = INT_MAX;
+        for (int i = left; i <= right; i++) {
+            if (isPrime[i]) {
+                if (prev != -1 && i - prev < minGap) {
+                    minGap = i - prev;
+                    num1 = prev;
+                    num2 = i;
+                }
+                prev = i;
+            }
+        }
+        return {num1, num2};
+    }
+};
